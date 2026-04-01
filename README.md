@@ -122,5 +122,3 @@ A **two-pass strategy** efficiently identifies relevant RFPs from thousands of s
 ## License
 
 Built for the LightRFP Engineering Intern Take-Home Assessment.
-
-Made with [Cursor](https://cursor.com).

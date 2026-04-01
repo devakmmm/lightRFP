@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightRFP — Texas ESBD Relevant Solicitations</title>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-light: #e8edfb;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+        header {
+            text-align: center;
+            padding: 48px 16px 32px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #1a56db 100%);
+            color: white;
+            margin-bottom: 32px;
+        }
+        header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+        header p { font-size: 1.05rem; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+        .meta { margin-top: 16px; font-size: 0.85rem; opacity: 0.75; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: box-shadow 0.2s;
+        }
+        .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+        .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+        .rank {
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            margin-top: 3px;
+        }
+        .card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+        .card-title a { color: var(--primary); text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .tag {
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .field .label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .field .value { font-size: 0.92rem; }
+        .due-date { color: #b45309; font-weight: 600; }
+        .status-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .description {
+            background: var(--bg);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .description em { color: var(--text-muted); }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+        .contact-item a { color: var(--primary); text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        .pdf-row { font-size: 0.88rem; margin-top: 8px; }
+        .pdf-link {
+            display: inline-block;
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+        .pdf-link:hover { background: #fee2e2; }
+
+        .ai-summary {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: #fefce8;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            border-left: 3px solid #eab308;
+        }
+
+        /* Methodology */
+        .methodology {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 48px;
+        }
+        .methodology h2 { font-size: 1.4rem; margin-bottom: 16px; color: var(--primary); }
+        .methodology h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+        .methodology p, .methodology li { font-size: 0.92rem; margin-bottom: 8px; }
+        .methodology ul { padding-left: 24px; }
+        .methodology code {
+            background: var(--bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        footer { text-align: center; padding: 32px; color: var(--text-muted); font-size: 0.85rem; }
+
+        @media (max-width: 640px) {
+            .field-grid { grid-template-columns: 1fr 1fr; }
+            .contact-row { flex-direction: column; gap: 4px; }
+            header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LightRFP &mdash; Texas ESBD</h1>
+        <p>Top 20 government RFPs relevant to building maintenance &amp; construction vendors</p>
+        <div class="meta">
+            Generated April 01, 2026 at 07:36 PM &bull;
+            Source: <a href="https://www.txsmartbuy.gov/esbd" style="color:#93c5fd">Texas ESBD</a> &bull;
+            50 pages scanned &bull;
+            192 open solicitations analyzed
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#1</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/SSC-CSP-2025-06767" target="_blank" rel="noopener">SSC - RELLIS Hangars 8 &amp; 9 and Restroom Building - Bryan, TX</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Bathroom</span><span class="tag">Carpentry / Glaziery</span><span class="tag">Concrete</span><span class="tag">Electrical</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">SSC-CSP-2025-06767</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">710</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/23/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90921-Building Construction, Industrial (Warehouse, Etc.)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> SSC Services for Education (SSC) as Owner Designated Representative (ODR) for Texas A&amp;M University RELLIS Campus is requesting Competitive Sealed Proposals (CSP) from general construction contractors for the construction of two PEMB hangars and a CMU restroom building. See attached Notice of Proj...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> David Ritter
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:david.ritter@sscserv.com">david.ritter@sscserv.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (979) 219-0774
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#2</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/NO.26-13" target="_blank" rel="noopener">Bid NO. 26-13 A.J. Brown WWTP – Chlorine Storage Building Rehabilitation</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Carpentry / Glaziery</span><span class="tag">Concrete</span><span class="tag">Electrical</span><span class="tag">Exterior Installation</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">NO.26-13</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">M2360</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/12/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91359-Construction And Upgrades, Wastewater Treatment Plant</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> A.J. Brown WWTP – Chlorine Storage Building Rehabilitation
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Lucy Gonzalez
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:lgonzalez@huntsvilletx.gov">lgonzalez@huntsvilletx.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (936) 291-5495
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#3</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/260303." target="_blank" rel="noopener">ADAM GARDEN DRAINAGE IMPROVEMENT PROJECT</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Architecture and Design</span><span class="tag">Concrete</span><span class="tag">General Contractors</span><span class="tag">Interior Cleaning</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">260303.</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">C0311</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/9/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/1/2026 3:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90924-Building Construction, Commercial And Institutional</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> BID NUMBER:260303 BID TITLE: ADAM GARDEN DRAINAGE IMPROVEMENT PROJECT
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Anthony Velazquez
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:anthony.velazquez01@co.cameron.tx.us">anthony.velazquez01@co.cameron.tx.us</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (956) 544-0846
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#4</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/IFB26021MR" target="_blank" rel="noopener">Roofing Renovations for Jefferson County Courthouse</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Basement</span><span class="tag">General Contractors</span><span class="tag">Gutters</span><span class="tag">Insulation</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">IFB26021MR</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">C1230</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">5/6/2026 11:00 AM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91078-Weatherization, Weather And Waterproofing Maintenance And Repair Services</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> LEGAL NOTICE Advertisement for Invitation for Bids March 31, 2026 Notice is hereby given that sealed bids will be accepted by the Jefferson County Purchasing Department for Invitation for Bid (IFB 26-021/MR) Roofing Renovations to Jefferson County Courthouse Specifications for this project may be...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Mistey Reeves
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:mistey.reeves@jeffersoncountytx.gov">mistey.reeves@jeffersoncountytx.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (409) 835-8693
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#5</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/RFB2026-012" target="_blank" rel="noopener">MLK 42” Sewer Repair Phase 2 - 62WM2001H</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Excavating</span><span class="tag">General Contractors</span><span class="tag">Interior Maintenance</span><span class="tag">Plumbing</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">RFB2026-012</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">M1612</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/16/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/15/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91063-Public Utilities: Water, Sewer And Gas Maintenance And Repair</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> This project consists of the installation of a 72-inch doghouse manhole (0 to 25ft), which will also require dewatering and trenching to complete the work.
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Melanie Wade
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:melaniew@wacotx.gov">melaniew@wacotx.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (254) 750-8098
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#6</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/6497-78-001_0426" target="_blank" rel="noopener">STATE LET MAINTENANCE CONTRACT, HIDALGO CO, SWEEPING AND DEBRIS REMOVAL</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Asphalt</span><span class="tag">Concrete</span><span class="tag">Interior Maintenance</span><span class="tag">Waste Management</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">6497-78-001_0426</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/12/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 1:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91371-Maintenance And Repair, Highway And Road (To Include The Removal Of Asphalt, Concrete, Bitumens, Etc)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> COUNTY: HIDALGO HIGHWAY: IH0002 TYPE: SWEEPING AND DEBRIS REMOVAL EST. COST: $1,303,041.82
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> N/A
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:N/A">N/A</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 512-416-2498
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#7</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/735-2026-8248" target="_blank" rel="noopener">RFP 735-2026-8248 Clark Student Center Roof Repairs</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Gutters</span><span class="tag">Interior Maintenance</span><span class="tag">Roofing</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">735-2026-8248</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">735</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/3/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">77000-Roofing Materials And Supplies</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> RFP 735-2026-8248 Clark Student Center Roof Repairs
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Tracy Nichols
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:tracy.nichols@msutexas.edu">tracy.nichols@msutexas.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (940) 397-4277
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#8</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/601320000069019" target="_blank" rel="noopener">Commercial Plumbing Maintenance and Repair Services</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Bathroom</span><span class="tag">Interior Maintenance</span><span class="tag">Plumbing</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">601320000069019</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/6/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/6/2026 3:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91060-Plumbing Maintenance And Repair (Includes Pressure Tapping Services, Pipe Freezes, Toilets, Etc.)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Commercial plumbing maintenance and repair services. NOTE: ALL INFORMATION OR CHANGES RELATED TO THIS SOLICITATION WILL BE POSTED ON THIS WEBSITE. RESPONDENTS SHOULD MONITOR THIS WEBSITE FOR ANY ADDENDUMS, ADDITIONAL DOCUMENTS, QUESTIONS AND ANSWERS, OR CHANGES. THE OPENING DATE SPECIFIED ON THIS...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Sandi Jowers
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:Sandra.Jowers@txdot.gov">Sandra.Jowers@txdot.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 512-879-8687
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#9</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/734-03022026-KM" target="_blank" rel="noopener">Women&#x27;s Softball Field Turf Replacement</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Concrete</span><span class="tag">Interior Maintenance</span><span class="tag">Lawn and Landscaping</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">734-03022026-KM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">734</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/3/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90917-Athletic Facility Maintenance And Repair</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Lamar University is soliciting Competitive Sealed Proposals from qualified, responsive, and responsible contractors for the provision of turf replacement services on the University campus.
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Kelli Morris
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:kelli.morris@lamar.edu">kelli.morris@lamar.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (409) 880-8377
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#10</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/601340000065508" target="_blank" rel="noopener">Asphalt Drag Box</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Asphalt</span><span class="tag">Concrete</span><span class="tag">Interior Decoration</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">601340000065508</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/21/2026 3:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">75543-Asphalt And Concrete Scrapers, Profilers, And Milling Machines (Powered, Complete)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> This solicitation is to establish a contract for a 12’ Asphalt Drag Box. The equipment manufacturer shall be responsible for designing and furnishing a unit that will meet all the design criteria and performance requirements. NOTE: ALL INFORMATION OR CHANGES RELATED TO THIS SOLICITATION WILL BE P...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Brian Jordan
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:Brian.Jordan2@txdot.gov">Brian.Jordan2@txdot.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> -
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#11</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/02-26" target="_blank" rel="noopener">RFP-LA FORGE HALL GYM HVAC PROJECT</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">HVAC</span><span class="tag">Moving</span><span class="tag">Roofing</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">02-26</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">J2320</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">2/26/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/30/2026 12:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91450-Heating, Ventilating And Air Conditioning (Hvac)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Southwest Texas College is seeking proposals for hvac project on our Uvalde campus. Contstruction under the contract includes,but not limited to, removing the exitsing exhaust fans and unit heaters in the gym and locker room areas, furnish and install packaged rooftop units for the gym and split ...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Dana Garza
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:dlgarza2@swtxc.edu">dlgarza2@swtxc.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (830) 591-4171
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#12</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/6470-82-001_0426" target="_blank" rel="noopener">STATE LET MAINTENANCE CONTRACT, CAMERON CO, ASPHALT PAVEMENT REPAIR</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Asphalt</span><span class="tag">Concrete</span><span class="tag">Interior Maintenance</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">6470-82-001_0426</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/12/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 1:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91371-Maintenance And Repair, Highway And Road (To Include The Removal Of Asphalt, Concrete, Bitumens, Etc)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> COUNTY: CAMERON HIGHWAY: US0077 TYPE: ASPHALT PAVEMENT REPAIR EST. COST: $3,735,225.46
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> N/A
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:N/A">N/A</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 512-416-2498
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#13</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/6500-53-001_0426" target="_blank" rel="noopener">LOCAL LET MAINTENANCE CONTRACT, DIMMIT CO, LIMESTONE ROCK ASPHALT</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Asphalt</span><span class="tag">Concrete</span><span class="tag">Interior Maintenance</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">6500-53-001_0426</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/22/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91371-Maintenance And Repair, Highway And Road (To Include The Removal Of Asphalt, Concrete, Bitumens, Etc)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> COUNTY: DIMMIT HIGHWAY: US0277 TYPE: LIMESTONE ROCK ASPHALT EST. COST: $999,200.00
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> N/A
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:N/A">N/A</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 956-712-7475
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#14</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/6496-50-001_0426" target="_blank" rel="noopener">LOCAL LET MAINTENANCE CONTRACT, EASTLAND CO, HYDRAULIC CEMENT</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Asphalt</span><span class="tag">Concrete</span><span class="tag">Interior Maintenance</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">6496-50-001_0426</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/22/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91371-Maintenance And Repair, Highway And Road (To Include The Removal Of Asphalt, Concrete, Bitumens, Etc)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> COUNTY: EASTLAND HIGHWAY: SH0006 TYPE: HYDRAULIC CEMENT EST. COST: $189,000.00
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> N/A
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:N/A">N/A</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 325-643-0465
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#15</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/2025-102" target="_blank" rel="noopener">Fire Station #3 Renovation CSP</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">General Contractors</span><span class="tag">Interior Maintenance</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">2025-102</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">M1050</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/31/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/30/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90900-Building Construction Services, New (Incl. Maintenance And Repair Services)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Fire Station #3 Renovation CSP
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> VERONICA BRADSHAW
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:vbradshaw@sanmarcostx.gov">vbradshaw@sanmarcostx.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (512) 393-8170
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#16</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/601310000100949" target="_blank" rel="noopener">Electrical Maintenance and Repair Services - WFS</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Electrical</span><span class="tag">Interior Maintenance</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">601310000100949</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/17/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/16/2026 3:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">91082-Wiring And Other Electrical Maintenance And Repair Services</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> This solicitation is to establish a contract for services to provide electrical maintenance and repairs for Wichita Falls District (WFS). This is re-solicitation of 601310000098113. NOTE: ALL INFORMATION OR CHANGES RELATED TO THIS SOLICITATION WILL BE POSTED ON THIS WEBSITE. RESPONDENTS SHOULD MO...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Jennifer Weiss
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:jennifer.weiss@txdot.gov">jennifer.weiss@txdot.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 281-202-5484
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#17</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/601CT0000006434" target="_blank" rel="noopener">Architecture, Maintenance Division, Statewide</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Architecture and Design</span><span class="tag">General Contractors</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">601CT0000006434</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">601</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/16/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/6/2026 1:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Addendum Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90607-Architect Services, Professional, (Not Otherwise Classified), Including Consulting</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Architectural services for the Maintenance Division to support the design, construction &amp; maintenance of the safety rest areas and travel information centers.
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Jessica Landry
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:Jessica.Cleaver@txdot.gov">Jessica.Cleaver@txdot.gov</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 817-370-6585
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#18</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/724-2607-SF" target="_blank" rel="noopener">Architectural Design Services for Renovation and Repair Projects of Limited Scope</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Architecture and Design</span><span class="tag">General Contractors</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">724-2607-SF</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">724</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/12/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/6/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">90600-Architectural Services, Professional</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> THE UNIVERSITY OF TEXAS AT EL PASO IS SOLICITING REQUEST FOR QUALIFICATIONS (RFQ) FOR SELECTION OF A VENDOR(S) TO PROVIDE SERVICES FOR ARCHITECTURAL DESIGN SERVICES FOR RENOVATION AND REPAIR PROJECTS OF LIMITED SCOPE. THE ELECTRONIC RESPONSE AND HARD COPY SUBMITTAL DEADLINE IS MONDAY, APRIL 6, 20...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Sofia Fons
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:sfons@utep.edu">sfons@utep.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (915) 747-5591
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#19</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/2026-06" target="_blank" rel="noopener">MRPC RFP #2026-06 Sanitation Systems &amp; Safety Training Solicitation</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Appliances</span><span class="tag">Interior Cleaning</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">2026-06</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">E0570</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/10/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/7/2026 3:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">16576-Sanitizers (Used To Sanitize Dishes, Counters Or Any Food Contact Area)</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Multi-Region Purchasing Cooperative/Region 10 ESC is seeking solicitation responses for services that include monthly or routine onsite visits to theparticipating member districts to provide setup and maintenance of dish machine detergentdispensing machines and restocking of portion-controlled pa...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Keri Warnick
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:keri.warnick@region10.org">keri.warnick@region10.org</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (972) 348-1448
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="rank">#20</span>
+                <h2 class="card-title">
+                    <a href="https://www.txsmartbuy.gov/esbd/TAMU-ITB-26-4991" target="_blank" rel="noopener">Wire Electrical Discharge Machining System</a>
+                </h2>
+            </div>
+            <div class="tags"><span class="tag">Electrical</span><span class="tag">Metalwork</span></div>
+            <div class="card-body">
+                <div class="field-grid">
+                    <div class="field">
+                        <span class="label">Solicitation ID</span>
+                        <span class="value">TAMU-ITB-26-4991</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Agency</span>
+                        <span class="value">711</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Date Posted</span>
+                        <span class="value">3/30/2026</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Due Date</span>
+                        <span class="value due-date">4/13/2026 2:00 PM</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Posted</span>
+                    </div>
+                    <div class="field">
+                        <span class="label">Category / NIGP</span>
+                        <span class="value">54500-Machinery And Hardware, Industrial</span>
+                    </div>
+                </div>
+                <div class="description">
+                    <strong>Description:</strong> Texas A&amp;M University, Engineering Technology &amp;Industrial Distribution, subsequently referred to as “Texas A&amp;M”, isseeking bids for the provision of Wire Electrical Discharge Machining, to bedelivered and/or performed on the Texas A&amp;M campus in College Station, TX,as detailed in this Invitation to...
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <strong>Contact:</strong> Dylan Hobgood
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:dhobgood@tamu.edu">dhobgood@tamu.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> (979) 845-3847
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>Methodology</h2>
+
+            <h3>1. Data Source Discovery</h3>
+            <p>
+                The Texas Electronic State Business Daily (ESBD) at
+                <code>txsmartbuy.gov/esbd</code> is built on NetSuite's SuiteCommerce
+                Advanced platform &mdash; a JavaScript single-page application. Inspecting
+                the network layer revealed that the internal SuiteLet API
+                (<code>services/ESBD.Service.ss</code>) requires an authenticated NetSuite
+                session, making direct API calls impractical for public scraping.
+            </p>
+            <p>
+                However, the portal serves <strong>pre-rendered HTML</strong> (for SEO
+                via a Prerender.io-style service), and this server-side rendered markup
+                contains the full solicitation listing data. This became our primary data
+                source.
+            </p>
+
+            <h3>2. Approach: HTML Parsing over Browser Automation</h3>
+            <p>
+                Rather than using heavyweight browser automation (Playwright/Selenium),
+                this scraper uses <code>requests</code> + <code>BeautifulSoup</code> to
+                parse the pre-rendered HTML directly. This is significantly faster, more
+                reliable, and requires fewer dependencies. Each listing page contains
+                ~24 results sorted by most-recently-updated, and detail pages at
+                <code>/esbd/&lt;id&gt;</code> provide full solicitation metadata.
+            </p>
+
+            <h3>3. Relevance Filtering</h3>
+            <p>
+                A two-pass filtering strategy is used to efficiently identify relevant RFPs
+                from thousands of solicitations:
+            </p>
+            <ul>
+                <li><strong>Pass 1 — List-level filter:</strong> Only solicitations with
+                    status "Posted" or "Addendum Posted" are kept (active/open). Titles
+                    are scored against a keyword dictionary built from the 50+ vendor
+                    categories plus expanded subcategory terms (e.g., HVAC &rarr; boiler,
+                    chiller, furnace, air duct; Electrical &rarr; electrician, lighting,
+                    elevator; etc.). Negative keywords filter out clearly irrelevant domains
+                    (IT, medical, food service, legal).</li>
+                <li><strong>Pass 2 — Detail-level scoring:</strong> The top ~50 candidates
+                    have their detail pages fetched for full descriptions, NIGP class/item
+                    codes, and contact information. These are re-scored with the richer
+                    data for final ranking.</li>
+            </ul>
+
+            <h3>4. Limitations &amp; Trade-offs</h3>
+            <ul>
+                <li>The server-rendered HTML does not support query-parameter-based
+                    filtering; all filtering happens client-side in our scraper.</li>
+                <li>Scraping is limited to the first ~50 pages to be
+                    respectful of server resources. Very old open solicitations deep in
+                    pagination may be missed.</li>
+                <li>Keyword matching has inherent limits &mdash; some relevant RFPs with
+                    unusual titles may score low, while borderline matches may score high.
+                    The NIGP code re-scoring in Pass 2 mitigates this.</li>
+                <li>Rate limiting (0.6s between requests) is enforced to avoid
+                    overloading the ESBD server.</li>
+            </ul>
+
+            <h3>5. Bonus: PDF Extraction &amp; AI Summaries</h3>
+            <p>
+                With the <code>--extract-pdfs</code> flag, attached bid documents are
+                downloaded and their text content extracted using <code>pdfplumber</code>.
+                Each PDF is classified as text-based or scanned. With
+                <code>--api-key</code>, OpenAI's GPT-4o-mini generates a 2-3 sentence
+                summary of each RFP using the description and PDF content.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        LightRFP &mdash; ESBD Scraper &bull; Built for the LightRFP Engineering Intern Assessment
+    </footer>
+</body>
+</html>
